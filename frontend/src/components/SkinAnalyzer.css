@@ -1,0 +1,65 @@
+.analyzer-section { padding: 4rem 0; }
+.analyzer-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  background: white; border-radius: var(--radius-lg); padding: 3rem;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.analyzer-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+.analyzer-feature {
+  background: var(--primary-light); border-radius: 12px; padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 600; color: var(--accent);
+}
+.analyzer-disclaimer { font-size: 0.75rem; color: var(--text-muted); font-style: italic; }
+
+/* DROP ZONE */
+.analyzer-drop {
+  border: 2px dashed rgba(194,109,124,0.35); border-radius: 20px;
+  padding: 3rem 2rem; text-align: center; cursor: pointer;
+  background: #FFF5F8; transition: all 0.25s;
+}
+.analyzer-drop:hover { border-color: var(--accent); background: var(--primary-light); transform: scale(1.01); }
+.analyzer-drop-icon { font-size: 3rem; margin-bottom: 1rem; }
+.analyzer-drop-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+.analyzer-drop-sub { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+.analyzer-drop-sub span { font-size: 0.75rem; }
+
+/* ANALYZING */
+.analyzer-analyzing { text-align: center; }
+.analyzer-selfie-wrap { position: relative; display: inline-block; margin-bottom: 1.2rem; overflow: hidden; border-radius: 16px; }
+.analyzer-selfie { width: 180px; height: 180px; object-fit: cover; display: block; border-radius: 16px; }
+.analyzer-scan-line {
+  position: absolute; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: scanDown 1.4s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(194,109,124,0.6);
+}
+@keyframes scanDown { 0%{top:0} 100%{top:100%} }
+.analyzer-status { font-weight: 700; margin-bottom: 0.75rem; color: var(--accent); }
+.analyzer-progress-bar { height: 6px; background: var(--primary-light); border-radius: 4px; margin-bottom: 1rem; overflow: hidden; }
+.analyzer-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #e0607a); border-radius: 4px; transition: width 0.3s ease; }
+.analyzer-steps { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.analyzer-step { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+.analyzer-step.done { color: #22a87a; font-weight: 600; }
+
+/* RESULT */
+.analyzer-result { }
+.analyzer-result-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1rem; }
+.analyzer-result-selfie { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.analyzer-type-badge { background: var(--accent); color: white; font-size: 0.82rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+.analyzer-concerns { display: flex; flex-wrap: wrap; gap: 5px; }
+.analyzer-concerns span { background: var(--primary-light); color: var(--accent); font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+.analyzer-tip { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; background: #FFF5F8; border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 1.2rem; border-left: 3px solid var(--accent); }
+.analyzer-rec-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.75rem; }
+.analyzer-rec-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+.analyzer-rec-item { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 0.6rem; border-radius: 12px; transition: background 0.2s; }
+.analyzer-rec-item:hover { background: var(--primary-light); }
+.analyzer-rec-item img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.analyzer-rec-name { font-size: 0.82rem; font-weight: 600; }
+.analyzer-rec-price { font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+.analyzer-reset { background: none; border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 20px; font-size: 0.8rem; padding: 6px 14px; cursor: pointer; transition: all 0.2s; }
+.analyzer-reset:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 860px) {
+  .analyzer-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+}

@@ -1,0 +1,155 @@
+/* ── DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --primary:        #E89CA9;
+  --primary-dark:   #C26D7C;
+  --primary-light:  #F7D6DC;
+  --accent:         #C26D7C;
+  --accent2:        #D4A0B0;
+  --bg:             #FFF8F8;
+  --card:           #FFFFFF;
+  --text:           #2F2F2F;
+  --text-muted:     #8A7A7D;
+  --border:         rgba(232,156,169,0.18);
+  --border-strong:  rgba(194,109,124,0.3);
+  --shadow-sm:      0 2px 12px rgba(232,156,169,0.10);
+  --shadow:         0 4px 28px rgba(232,156,169,0.14);
+  --shadow-hover:   0 14px 44px rgba(232,156,169,0.24);
+  --shadow-xl:      0 24px 60px rgba(194,109,124,0.20);
+  --radius:         20px;
+  --radius-sm:      12px;
+  --radius-lg:      28px;
+  --font-serif:     'Playfair Display', Georgia, serif;
+  --font-sans:      'DM Sans', system-ui, sans-serif;
+  --transition:     all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── RESET ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-sans); cursor: pointer; }
+img { max-width: 100%; display: block; }
+
+/* ── SCROLLBAR ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* ── HERO FLOATING SERUM ───────────────────────────────────────────── */
+@keyframes serumFloat {
+  0%   { transform: translateY(0px)   rotate(-2deg); }
+  50%  { transform: translateY(-28px) rotate(2deg);  }
+  100% { transform: translateY(0px)   rotate(-2deg); }
+}
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 20px 40px rgba(232,156,169,0.35)) drop-shadow(0 0 20px rgba(194,109,124,0.2)); }
+  50%       { filter: drop-shadow(0 30px 60px rgba(232,156,169,0.55)) drop-shadow(0 0 40px rgba(194,109,124,0.4)); }
+}
+@keyframes bubble {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(15px, -20px) scale(1.1); }
+  66%       { transform: translate(-10px, 10px) scale(0.9); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.8); }
+  70%  { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.15); opacity: 0.2; }
+}
+@keyframes starFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg);   opacity: 0.7; }
+  50%       { transform: translateY(-12px) rotate(20deg); opacity: 1; }
+}
+@keyframes toast {
+  0%   { opacity: 0; transform: translate(-50%, 16px); }
+  15%  { opacity: 1; transform: translate(-50%, 0); }
+  85%  { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -8px); }
+}
+@keyframes cartBounce {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.3); }
+  60%       { transform: scale(0.9); }
+}
+
+/* ── UTILITY ────────────────────────────────────────────────────────── */
+.fade-up    { animation: fadeUp 0.6s ease both; }
+.fade-in    { animation: fadeIn 0.5s ease both; }
+.slide-right { animation: slideInRight 0.5s ease both; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff; border: none;
+  font-size: 0.95rem; font-weight: 600;
+  padding: 0.85rem 2rem; border-radius: 50px;
+  box-shadow: 0 4px 22px rgba(194,109,124,0.35);
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(194,109,124,0.45);
+  background: var(--primary-dark);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--accent);
+  border: 2px solid var(--border-strong);
+  font-size: 0.95rem; font-weight: 600;
+  padding: 0.82rem 1.8rem; border-radius: 50px;
+  transition: var(--transition);
+}
+.btn-outline:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+.section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── PAGE TRANSITIONS ───────────────────────────────────────────────── */
+.page-enter { animation: fadeUp 0.4s ease both; }
+
+/* ── SHINE SWEEP (product cards hover) ─────────────────────────────────── */
+@keyframes shineSweep {
+  0%   { left: -80%; opacity: 0; }
+  10%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+

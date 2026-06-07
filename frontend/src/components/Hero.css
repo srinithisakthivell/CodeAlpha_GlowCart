@@ -1,0 +1,124 @@
+/* ── HERO ─────────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: calc(88vh - 86px);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 2rem;
+  padding: 3rem 4rem 3rem 5rem;
+  position: relative; overflow: hidden;
+}
+
+.hero-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  filter: blur(90px); opacity: 0.55;
+  animation: floatOrb ease-in-out infinite;
+}
+.orb1 { width: 440px; height: 440px; background: radial-gradient(circle, #F7D6DC, transparent); top: -120px; right: 10%; animation-duration: 16s; }
+.orb2 { width: 320px; height: 320px; background: radial-gradient(circle, #E89CA9, transparent); bottom: -80px; left: 5%; animation-duration: 12s; animation-delay: 2s; }
+.orb3 { width: 260px; height: 260px; background: radial-gradient(circle, #FADADD, transparent); top: 40%; left: 35%; animation-duration: 20s; animation-delay: 4s; }
+
+/* ── LEFT — content ──────────────────────────────────────────────────────── */
+.hero-content { position: relative; z-index: 2; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--primary-light); color: var(--accent);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+  padding: 6px 16px 6px 10px; border-radius: 50px;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(194,109,124,0.2);
+}
+.hero-pill-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); animation: ringPulse 2s ease-in-out infinite;
+  display: inline-block; flex-shrink: 0;
+}
+.hero-title {
+  font-family: var(--font-serif); font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
+  color: var(--text); margin-bottom: 1.3rem;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 1.05rem; line-height: 1.75; color: var(--text-muted);
+  max-width: 420px; margin-bottom: 2rem;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.hero-cta { font-size: 1rem; padding: 0.95rem 2.2rem; }
+
+.hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat-num { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--text); }
+.hero-stat-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── RIGHT — visual ──────────────────────────────────────────────────────── */
+.hero-visual {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  height: 520px;
+}
+
+/* particles */
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--accent); opacity: 0.4;
+  animation: bubble var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.serum-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(194,109,124,0.15);
+}
+.ring1 { width: 320px; height: 320px; animation: ringPulse 5s ease-in-out infinite; }
+.ring2 { width: 440px; height: 440px; animation: ringPulse 5s ease-in-out infinite 2.5s; }
+
+/* serum bottle — reveal animation on load */
+.serum-wrap {
+  position: relative; z-index: 3;
+  animation: serumReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, serumFloat 6s ease-in-out 1.2s infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes serumReveal {
+  0% { opacity: 0; transform: translateY(80px) scale(0.8); filter: drop-shadow(0 0 0 rgba(232,156,169,0)); }
+  60%{ opacity: 1; transform: translateY(-12px) scale(1.03); }
+  100%{ opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 20px 40px rgba(232,156,169,0.35)); }
+}
+
+.serum-img {
+  width: 220px; height: 290px; object-fit: cover;
+  border-radius: 24px;
+  box-shadow:
+    0 30px 80px rgba(194,109,124,0.28),
+    0 10px 30px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+  animation: glowPulse 4s ease-in-out 1.2s infinite;
+  transition: transform 0.1s ease-out;
+}
+
+.serum-badge {
+  position: absolute;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+  border-radius: 22px; padding: 7px 16px;
+  font-size: 0.75rem; font-weight: 700; color: var(--accent);
+  box-shadow: 0 4px 20px rgba(194,109,124,0.18);
+  white-space: nowrap; display: flex; align-items: center; gap: 6px;
+  border: 1px solid rgba(232,156,169,0.2);
+}
+.badge-top    { top: -18px; right: -30px; animation: serumFloat 4s ease-in-out 0.5s infinite; }
+.badge-bottom { bottom: -14px; left: -35px; animation: serumFloat 4.5s ease-in-out 1.2s infinite; }
+
+.deco-star {
+  position: absolute; color: var(--accent);
+  font-size: 1rem; opacity: 0.5; animation: starFloat 4s ease-in-out infinite;
+}
+.s1 { top: 20%; left: 12%; font-size: 1.2rem; animation-delay: 0.3s; }
+.s2 { bottom: 25%; right: 10%; animation-delay: 1.5s; }
+.s3 { top: 55%; left: 8%; font-size: 0.8rem; animation-delay: 2.5s; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; min-height: auto; text-align: center; }
+  .hero-visual { height: 380px; order: -1; }
+  .hero-btns { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-sub { margin: 0 auto 2rem; }
+}

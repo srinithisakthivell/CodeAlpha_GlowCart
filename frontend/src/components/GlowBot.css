@@ -1,0 +1,94 @@
+/* ── FAB BUTTON ──────────────────────────────────────────────────────────── */
+.glowbot-fab {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+  background: linear-gradient(135deg, var(--accent), #e0607a);
+  color: white; border: none; border-radius: 50px;
+  height: 56px; padding: 0 1.4rem 0 1.1rem;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 32px rgba(194,109,124,0.45);
+  font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.glowbot-fab:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 40px rgba(194,109,124,0.55); }
+.glowbot-fab.open { border-radius: 50%; width: 56px; padding: 0; justify-content: center; }
+.glowbot-fab-emoji { font-size: 1.3rem; animation: starFloat 3s ease-in-out infinite; }
+.glowbot-fab-label { letter-spacing: 0.01em; }
+
+/* ── PANEL ────────────────────────────────────────────────────────────────── */
+.glowbot-panel {
+  position: fixed; bottom: 100px; right: 2rem; z-index: 199;
+  width: 370px; max-height: 540px;
+  background: rgba(255,248,248,0.97); backdrop-filter: blur(24px);
+  border: 1px solid rgba(232,156,169,0.25); border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(194,109,124,0.2), 0 4px 16px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column;
+  animation: popIn 0.3s ease;
+  overflow: hidden;
+}
+
+.glowbot-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 1rem 1.2rem; border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(247,214,220,0.5), rgba(255,248,248,0.8));
+}
+.glowbot-avatar { font-size: 1.8rem; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 14px; box-shadow: 0 2px 12px rgba(194,109,124,0.2); flex-shrink: 0; }
+.glowbot-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.glowbot-status { font-size: 0.72rem; color: #22a87a; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+.glowbot-status::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#22a87a; }
+.glowbot-close { margin-left: auto; background: none; border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.glowbot-close:hover { background: var(--primary-light); color: var(--accent); }
+
+/* ── MESSAGES ────────────────────────────────────────────────────────────── */
+.glowbot-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.glowbot-msg { display: flex; gap: 8px; align-items: flex-start; }
+.glowbot-msg.user { flex-direction: row-reverse; }
+.glowbot-msg-avatar { font-size: 1rem; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); border-radius: 9px; flex-shrink: 0; margin-top: 2px; }
+.glowbot-bubble {
+  max-width: 80%; background: white; border: 1px solid var(--border);
+  border-radius: 16px 16px 16px 4px; padding: 0.65rem 0.9rem;
+  font-size: 0.88rem; line-height: 1.55; color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.glowbot-msg.user .glowbot-bubble { background: var(--accent); color: white; border-color: transparent; border-radius: 16px 16px 4px 16px; box-shadow: 0 4px 16px rgba(194,109,124,0.3); }
+
+/* typing dots */
+.glowbot-typing { display: flex; gap: 5px; align-items: center; padding: 0.75rem 1rem; }
+.glowbot-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0.5; animation: typingDot 1.2s ease-in-out infinite; }
+.glowbot-typing span:nth-child(2) { animation-delay: 0.2s; }
+.glowbot-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-6px);opacity:1} }
+
+/* ── OPTIONS ─────────────────────────────────────────────────────────────── */
+.glowbot-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.glowbot-opt {
+  background: var(--primary-light); color: var(--accent); border: 1px solid rgba(194,109,124,0.2);
+  border-radius: 20px; font-size: 0.78rem; font-weight: 600; padding: 5px 12px;
+  cursor: pointer; transition: all 0.2s;
+}
+.glowbot-opt:hover { background: var(--accent); color: white; transform: scale(1.05); }
+
+/* ── PRODUCT RESULTS ─────────────────────────────────────────────────────── */
+.glowbot-results { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.glowbot-product {
+  display: flex; align-items: center; gap: 10px; background: white;
+  border: 1px solid var(--border); border-radius: 14px; padding: 0.7rem 0.9rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.glowbot-product:hover { border-color: var(--accent); transform: translateX(3px); }
+.glowbot-product img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.glowbot-product-info { flex: 1; min-width: 0; }
+.glowbot-product-name { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glowbot-product-price { font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+.glowbot-add {
+  background: var(--primary-light); color: var(--accent); border: none;
+  border-radius: 8px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px;
+  flex-shrink: 0; transition: all 0.2s;
+}
+.glowbot-add:hover { background: var(--accent); color: white; }
+.glowbot-restart { background: none; border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 20px; font-size: 0.78rem; padding: 6px 14px; margin-top: 4px; transition: all 0.2s; }
+.glowbot-restart:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 480px) {
+  .glowbot-panel { right: 1rem; left: 1rem; width: auto; bottom: 90px; }
+  .glowbot-fab { bottom: 1.5rem; right: 1rem; }
+}

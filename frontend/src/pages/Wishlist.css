@@ -1,0 +1,11 @@
+.wishlist-header { background: linear-gradient(135deg,#FFF0F3,#FFF8F8); padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
+.wishlist-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; }
+.wishlist-title span { color: var(--accent); }
+.wishlist-sub { color: var(--text-muted); margin-top: 4px; }
+.wishlist-body { padding: 2.5rem 2rem; }
+.wishlist-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem; }
+.wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 1.4rem; }
+.wishlist-empty { text-align: center; padding: 6rem 2rem; }
+.wishlist-empty-icon { font-size: 4rem; margin-bottom: 1.2rem; }
+.wishlist-empty h2 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 0.75rem; }
+.wishlist-empty p { color: var(--text-muted); max-width: 360px; margin: 0 auto; line-height: 1.7; }
